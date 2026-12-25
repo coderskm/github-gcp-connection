@@ -1,0 +1,29 @@
+name: Test GCP Connection
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test-connection:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: "read"
+      id-token: "write"
+
+    steps:
+      - name: "checkout repository"
+        uses: "actions/checkout@v4"
+
+      - id: "auth"
+        name: "authentication to google cloud"
+        uses: "google-github-actions/auth@v2"
+        with:
+          workload-identity-provider: ${{secrets.WIF_PROVIDER}}
+          service-account: ${{secrets.WIF_SERVICE_ACCOUNT}}
+
+      - name: "verify connection"
+        run: |
+          gcloud auth list
+          gcloud config list
+          echo 'connection is successful'
