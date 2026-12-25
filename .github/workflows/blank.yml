@@ -19,8 +19,8 @@ jobs:
         name: "authentication to google cloud"
         uses: "google-github-actions/auth@v2"
         with:
-          workload-identity-provider: ${{secrets.WIF_PROVIDER}}
-          service-account: ${{secrets.WIF_SERVICE_ACCOUNT}}
+          workload_identity_provider: ${{secrets.WIF_PROVIDER}}
+          service_account: ${{secrets.WIF_SERVICE_ACCOUNT}}
 
       - name: "verify connection"
         run: |
